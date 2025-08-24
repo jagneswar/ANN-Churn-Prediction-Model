@@ -6,15 +6,15 @@ from sklearn.preprocessing import StandardScaler, LabelEncoder, OneHotEncoder
 import tensorflow as tf
 
 # Load the trained model
-model = tf.keras.models.load_model('churn_model/model.h5')
+model = tf.keras.models.load_model('model.h5')
 
-with open('churn_model/onehot_encoder_geo.pkl', 'rb') as file:
+with open('onehot_encoder_geo.pkl', 'rb') as file:
     onehot_encoder_geo = pickle.load(file)
 
-with open('churn_model/label_encoder_gender.pkl', 'rb') as file:
+with open('label_encoder_gender.pkl', 'rb') as file:
     label_encoder_gender = pickle.load(file)
 
-with open('churn_model/scaler.pkl', 'rb') as file:
+with open('scaler.pkl', 'rb') as file:
     scaler = pickle.load(file)
 
 ## streamlit app
@@ -68,4 +68,5 @@ st.write("Churn Probability : ",prediction_probability)
 if(prediction_probability > 0.5):
     st.write("Customer is likely to churn")
 else:
+
     st.write("Customer will likely not churn")
