@@ -1,7 +1,8 @@
-tensorflow==2.15.0
+tensorflow==2.17.0
 pandas
 numpy
 streamlit
 matplotlib
 scikit-learn
 tensorboard
+
